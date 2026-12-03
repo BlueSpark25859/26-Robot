@@ -35,9 +35,9 @@ public class Constants {
         c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
         c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);
         c.backRightDirection.set(DcMotorSimple.Direction.REVERSE);
-        c.manualBrakeMode.set(true);
     });
-
+    //First Configuration
+    /*
     public static TwoWheelConfig localizerConfig = new TwoWheelConfig(c -> {
         c.xPodName.set("intake"); // Forward - Backward
         c.yPodName.set("podSide"); // Strafe
@@ -51,6 +51,22 @@ public class Constants {
         c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot( //Orientado al intake
                 RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
                 RevHubOrientationOnRobot.UsbFacingDirection.BACKWARD
+        )));
+    });
+    */
+    public static TwoWheelConfig localizerConfig = new TwoWheelConfig(c -> {
+        c.xPodName.set("podSide");
+        c.yPodName.set("intake");
+        c.imuName.set("imu");
+        c.xPodOffset.set(-3.725580622922844);
+        c.yPodOffset.set(2.1118445054022343);
+        c.forwardTicksToInches.set(0.0029634934995106266);
+        c.strafeTicksToInches.set(0.002950660627179365);
+        c.xPodDirection.set(Encoder.REVERSE);
+        c.yPodDirection.set(Encoder.FORWARD);
+        c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
+                RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
+                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
         )));
     });
 
