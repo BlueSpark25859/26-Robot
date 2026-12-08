@@ -4,7 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
-import org.firstinspires.ftc.teamcode.Constants.Constants;
+import org.firstinspires.ftc.teamcode.Constants.SubsystemsConstants;
 
 
 @TeleOp(name = "Intake test by Vane")
@@ -19,7 +19,7 @@ public class Intaketest extends LinearOpMode {
 
         DcMotor Intake = hardwareMap.get(DcMotor.class, "intake1");
 
-        Intake.setDirection(Constants.Intake.kIntakeDirection);
+        Intake.setDirection(SubsystemsConstants.IntakeConstants.kIntakeDirection);
 
         Intake.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
@@ -29,13 +29,13 @@ public class Intaketest extends LinearOpMode {
 
             //Give initial power to motors
             if (gamepad1.b) {
-                Ipower = Constants.Intake.kIntakePower;
+                Ipower = SubsystemsConstants.IntakeConstants.kIntakePower;
             } else {
                 Ipower = 0;
             }
 
             if (gamepad1.a) {
-                Ipower = -Constants.Intake.kIntakePower;
+                Ipower = -SubsystemsConstants.IntakeConstants.kIntakePower;
             }
 
 

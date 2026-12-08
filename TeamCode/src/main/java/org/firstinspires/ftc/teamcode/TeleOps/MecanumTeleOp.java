@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.TeleOps;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -11,13 +10,11 @@ import com.qualcomm.robotcore.util.Range;
 import com.qualcomm.robotcore.hardware.CRServo;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.controls.ExposureControl;
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.Constants.Constants;
+import org.firstinspires.ftc.teamcode.Constants.SubsystemsConstants;
 import org.firstinspires.ftc.vision.VisionPortal;
 import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.BuiltinCameraDirection;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
-import org.firstinspires.ftc.robotcore.external.hardware.camera.controls.ExposureControl;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.controls.GainControl;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
@@ -156,10 +153,10 @@ public class MecanumTeleOp extends LinearOpMode {
         drivePod = hardwareMap.get(DcMotorEx.class, "podSide");
 
 
-        shooter.setDirection(DcMotorEx.Direction.REVERSE);
+        shooter.setDirection(SubsystemsConstants.ShooterConstants.kShooterDirection);
         shooter.setVelocityPIDFCoefficients(32, 0, 0, 14);
         shooter.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        intake.setDirection(DcMotorEx.Direction.REVERSE);
+        intake.setDirection(SubsystemsConstants.IntakeConstants.kIntakeDirection);
 
 
         IMU IMU = hardwareMap.get(IMU.class, "imu");
@@ -275,7 +272,7 @@ public class MecanumTeleOp extends LinearOpMode {
             boolean isOpen = shooter.getVelocity() >= shooterSpeed - 100;
 
             if (gamepad2.a) {
-                intake.setPower(0.85);
+                intake.setPower(-0.85);
                 servoBall.setPower(0.5);
             } else {
                 intake.setPower(0);
@@ -283,13 +280,13 @@ public class MecanumTeleOp extends LinearOpMode {
             }
 
             if (gamepad2.y) {
-                intake.setPower(-0.85);
+                intake.setPower(0.85);
                 servoBall.setPower(-0.5);
             }
 
 
             if (isOpen) {
-                intake.setPower(-0.85);
+                intake.setPower(0.85);
                 servoOne.setPosition(0.0);
             }
 

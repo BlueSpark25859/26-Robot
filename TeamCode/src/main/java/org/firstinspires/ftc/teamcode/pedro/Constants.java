@@ -104,6 +104,7 @@ public class Constants {
     //SECOND TEST
     //Had trouble with going backwards
     //Need to fix mecanum wheel
+    /*
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(0.2887872847658797);
@@ -129,6 +130,31 @@ public class Constants {
                 c.naturalStrafeDeceleration.set(122.75705241935492);
             }
     );
+    */
+    public static ForesightConfig foresightConfig = new ForesightConfig(
+            c -> {
+                Controller primaryTranslationalForward = Controller.proportional(0.3437316479073504);
+                Controller secondaryTranslationalForward = Controller.proportional(0.1269996592229772);
+                Controller primaryTranslationalLateral = Controller.proportional(1.288297305677314);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.5129387584605533);
 
+                c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
+                c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
+
+                c.coast.set(Controller.proportionalFeedforward(0.013491806459780225));
+                c.brake.set(Controller.proportionalFeedforward(0.01146803549081319));
+
+                c.headingFeedback.set(Controller.proportional(4.65362564505502));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.06211515836325128, 0.009914479881370373));
+
+                c.linearBrakeCoefficients.set(Matrix.diag(0.12010075002033571, 0.06837367484054638));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0011154639190436323, 0.002139494459642673));
+
+                c.maxAchievableForwardVelocity.set(70.74746320321881);
+                c.maxAchievableStrafeVelocity.set(53.90402519733732);
+                c.naturalForwardDeceleration.set(32.56474125848157);
+                c.naturalStrafeDeceleration.set(82.13740144263278);
+            }
+    );
 
 }

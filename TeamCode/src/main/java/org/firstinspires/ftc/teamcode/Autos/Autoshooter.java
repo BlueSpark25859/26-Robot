@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.Constants.Constants;
+import org.firstinspires.ftc.teamcode.Constants.SubsystemsConstants;
 
 @Autonomous(name = "Autoshooter")
 public class Autoshooter extends LinearOpMode {
@@ -50,8 +50,8 @@ public class Autoshooter extends LinearOpMode {
         shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         intake = hardwareMap.get(DcMotor.class, "intake");
 
-        shooter.setDirection(Constants.Shooter.kShooterDirection);
-        intake.setDirection(Constants.Intake.kIntakeDirection);
+        shooter.setDirection(SubsystemsConstants.ShooterConstants.kShooterDirection);
+        intake.setDirection(SubsystemsConstants.IntakeConstants.kIntakeDirection);
 
         shooter.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
 

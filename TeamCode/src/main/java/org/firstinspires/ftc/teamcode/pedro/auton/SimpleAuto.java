@@ -20,8 +20,8 @@ public class SimpleAuto extends OpMode {
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
 
-    private final Pose startPose = p.of(58.75, 10.75, 90);
-    private final Pose park = p.of(58.75, 34.75, 90);
+    private final Pose startPose = p.of(34.97, 8.26, 90);
+    private final Pose park = p.of(36.93, 11.15, 50);
 
     @Override
     public void init() {
@@ -53,6 +53,6 @@ public class SimpleAuto extends OpMode {
     }
 
     private Path park() {
-        return line(startPose, park).constant(startPose); //Use constant for not moving the angle
+        return line(startPose, park); //Use constant for not moving the angle
     }
 }
