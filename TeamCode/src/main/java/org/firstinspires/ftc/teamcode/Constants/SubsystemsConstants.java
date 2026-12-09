@@ -15,6 +15,6 @@ public class SubsystemsConstants {
         public static final DcMotorSimple.Direction kIntakeDirection = DcMotorSimple.Direction.FORWARD;
 
         public static final double kIntakePower = 0.8;
-        public static final double kLowIntakePower = 0.5;
+        public static final double kLowIntakePower = 0.7;
     }
 }

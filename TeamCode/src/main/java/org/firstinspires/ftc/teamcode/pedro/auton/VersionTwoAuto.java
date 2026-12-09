@@ -33,7 +33,7 @@ public class VersionTwoAuto extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(34.9744, 7.266, 90);
-    private final Pose toShoot = poseFactory.of(35.11, 8.47, 62);
+    private final Pose toShoot = poseFactory.of(35.11, 8.07, 62);
     private final Pose point2Start = poseFactory.of(36.9262, 11.1519, 0);
     private final Pose point2 = poseFactory.of(27, .1, 0);//Start of the intake route
     private final Pose point3 = poseFactory.of(.2, .0, 0); //Where the intake route should end

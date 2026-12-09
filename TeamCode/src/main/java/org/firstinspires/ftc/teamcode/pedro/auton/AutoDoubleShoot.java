@@ -18,21 +18,23 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-@Autonomous(name = "1AutoDoubleShoot", group = "Autonomous")
+@Autonomous(name = "1AutoDoubleShoot")
 public class AutoDoubleShoot extends LinearOpMode {
 
     private Follower follower;
     private Shooter shooter;
     private Intake intake;
+    private DriveTrain driveTrain;
 
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(34.9744, 8.266, 90);
-    private final Pose toShoot = poseFactory.of(37.7326, 12.9663, 63);
+    private final Pose toShoot = poseFactory.of(36.0326, 10.9663, 63);
     private final Pose point2Start = poseFactory.of(37.7326, 12.9663, 0);
     private final Pose point2 = poseFactory.of(5, 13.1052, 90);
     private final Pose point2Control1 = poseFactory.of(21.8016, 22.3118, 0);
@@ -42,10 +44,10 @@ public class AutoDoubleShoot extends LinearOpMode {
     private final Pose point4 = poseFactory.of(15, 36.7292, 180);
     private final Pose point5 = poseFactory.of(13, 83.5047, 180);
     private final Pose point6Start = poseFactory.of(13, 83.5047, 180);
-    private final Pose point6 = poseFactory.of(10, 130, 270);
-    private final Pose point7Start = poseFactory.of(10, 130, 270);
-    private final Pose point7 = poseFactory.of(8, 133.6621, 310);
-    private final Pose point8Start = poseFactory.of(8, 133.6621, 310);
+    private final Pose point6 = poseFactory.of(9.82, 120, 270);
+    private final Pose point7Start = poseFactory.of(9.82, 120, 270);
+    private final Pose point7 = poseFactory.of(8, 123, 310);
+    private final Pose point8Start = poseFactory.of(8, 123, 300);
     private final Pose point8 = poseFactory.of(8, 110, 0);
     private final Pose point9Start = poseFactory.of(8, 110, 0);
     private final Pose point9 = poseFactory.of(0, 110, 0);
@@ -56,7 +58,7 @@ public class AutoDoubleShoot extends LinearOpMode {
                 instant(() -> shooter.start()),
                 instant(() -> shooter.openGate()),
                 waitMs(800),
-                race(waitMs(3500), infinite(() -> { //Do non-stop shooting for 2.7s
+                race(waitMs(5500), infinite(() -> { //Do non-stop shooting for 5.5s
 
                     if (shooter.isAtSpeed()) {
                         shooter.openGate();
@@ -75,32 +77,26 @@ public class AutoDoubleShoot extends LinearOpMode {
                 race( //While the robot is following the path, run the intake
                         follow(follower, path3()),
                         infinite(() -> intake.collect()),
-                        waitMs(3000)//(If command takes longer than 3s the skip to next coomand)
+                        waitMs(2700)//(If command takes longer than 3s the skip to next coomand)
                 ),
                 instant(() -> intake.stop()),
                 follow(follower, path4()),
                 follow(follower, path5()),
-                follow(follower, path6()),
+                race(follow(follower, path6()), waitMs(1000)),
                 race(follow(follower, path7()), waitMs(1000)),
                 waitMs(800), //Wait for jittering to stop
                 instant(() -> shooter.start()),
                 waitMs(500),
-                race(waitMs(2700), infinite(() -> { //Do non-stop shooting for 2.7s
-
-                    if (shooter.isAtSpeed()) {
+                race(waitMs(3800), infinite(() -> { //Do non-stop shooting for 3.8s
                         shooter.openGate();
                         intake.feed();
-
-                    } else {
-                        shooter.closeGate();
-                        intake.stop();
-                    }
                 })),
                 instant(() -> shooter.stop()),
                 instant(() -> intake.stop()),
                 waitMs(600),
                 follow(follower, path8()),
-                follow(follower, path9())
+                race(follow(follower, path9()), waitMs(1000)),
+                infinite(() -> driveTrain.backMovement())
         );
     }
 
@@ -110,6 +106,7 @@ public class AutoDoubleShoot extends LinearOpMode {
         follower = Constants.create(hardwareMap);
         shooter = new Shooter(hardwareMap);
         intake = new Intake(hardwareMap);
+        driveTrain = new DriveTrain(hardwareMap);
         follower.setPose(start);
         follower.update();
 

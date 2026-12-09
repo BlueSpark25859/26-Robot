@@ -18,10 +18,12 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+import org.firstinspires.ftc.teamcode.subsystems.DriveTrain;
 
-@Autonomous(name = "1ParkingAuto", group = "Autonomous")
+@Autonomous(name = "1ParkingAuto")
 public class ParkingAutoRed extends LinearOpMode{
     private Follower follower;
+    private DriveTrain driveTrain;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -38,7 +40,9 @@ public class ParkingAutoRed extends LinearOpMode{
                 follow(follower, path1()),
                 follow(follower, path2()),
                 waitMs(1000),
-                race(follow(follower, path3()), waitMs(1500))
+                race(follow(follower, path3()), waitMs(1500)),
+                waitMs(800),
+                infinite(() -> driveTrain.backMovement())
 
         );
     }
@@ -55,6 +59,7 @@ public class ParkingAutoRed extends LinearOpMode{
 
         while (opModeIsActive()) {
             follower.update();
+            driveTrain = new DriveTrain(hardwareMap);
             Scheduler.execute();
 
             telemetry.addData("x", follower.pose().x());

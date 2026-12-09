@@ -58,7 +58,7 @@ public class Constants {
         c.xPodName.set("podSide");
         c.yPodName.set("intake");
         c.imuName.set("imu");
-        c.xPodOffset.set(-3.725580622922844);
+        c.xPodOffset.set(-1.725580622922844);
         c.yPodOffset.set(2.1118445054022343);
         c.forwardTicksToInches.set(0.0029634934995106266);
         c.strafeTicksToInches.set(0.002950660627179365);
@@ -135,7 +135,7 @@ public class Constants {
             c -> {
                 Controller primaryTranslationalForward = Controller.proportional(0.3437316479073504);
                 Controller secondaryTranslationalForward = Controller.proportional(0.1269996592229772);
-                Controller primaryTranslationalLateral = Controller.proportional(1.288297305677314);
+                Controller primaryTranslationalLateral = Controller.proportional(0.788297305677314);
                 Controller secondaryTranslationalLateral = Controller.proportional(0.5129387584605533);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
@@ -144,7 +144,7 @@ public class Constants {
                 c.coast.set(Controller.proportionalFeedforward(0.013491806459780225));
                 c.brake.set(Controller.proportionalFeedforward(0.01146803549081319));
 
-                c.headingFeedback.set(Controller.proportional(4.05362564505502));
+                c.headingFeedback.set(Controller.proportional(1.65362564505502));
                 c.headingBrakeCoefficients.set(Vector2D.cartesian(0.06211515836325128, 0.009914479881370373));
 
                 c.linearBrakeCoefficients.set(Matrix.diag(0.12010075002033571, 0.06837367484054638));

@@ -14,6 +14,7 @@ public class Intake {
     private final CRServo servoBall;
 
     private static final double INTAKE_POWER = IntakeConstants.kIntakePower;
+    private static final double LOW_INTAKE_POWER = IntakeConstants.kLowIntakePower;
     private static final double SERVO_POWER = 0.5;
 
     public Intake(HardwareMap hardwareMap) {
@@ -40,7 +41,7 @@ public class Intake {
     }
 
     public void feed() {
-        intake.setPower(INTAKE_POWER);
+        intake.setPower(LOW_INTAKE_POWER);
         servoBall.setPower(0);
     }
 
