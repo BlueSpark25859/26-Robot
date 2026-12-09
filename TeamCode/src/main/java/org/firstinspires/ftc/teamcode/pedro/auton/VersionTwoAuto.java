@@ -22,7 +22,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
-@Autonomous(name = "1VersionTwoAuto", group = "Autonomous")
+@Autonomous(name = "zVersionTwoAuto", group = "Autonomous")
 public class VersionTwoAuto extends LinearOpMode {
 
 
@@ -67,7 +67,7 @@ public class VersionTwoAuto extends LinearOpMode {
 
                 follow(follower, path2()), //Go to intake starting position
 
-                waitMs(1200),
+                waitMs(800),
 
                 race( //While the robot is following the path, run the intake
                         follow(follower, path3()),

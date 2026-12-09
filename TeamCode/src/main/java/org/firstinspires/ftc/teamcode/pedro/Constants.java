@@ -144,7 +144,7 @@ public class Constants {
                 c.coast.set(Controller.proportionalFeedforward(0.013491806459780225));
                 c.brake.set(Controller.proportionalFeedforward(0.01146803549081319));
 
-                c.headingFeedback.set(Controller.proportional(4.65362564505502));
+                c.headingFeedback.set(Controller.proportional(4.05362564505502));
                 c.headingBrakeCoefficients.set(Vector2D.cartesian(0.06211515836325128, 0.009914479881370373));
 
                 c.linearBrakeCoefficients.set(Matrix.diag(0.12010075002033571, 0.06837367484054638));
