@@ -23,7 +23,7 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagSingleDetection;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-@TeleOp(name = "1MecanumTeleop")
+@TeleOp(name = "1MecanumTeleop_Bazooka Test")
 
 public class MecanumTeleOp extends LinearOpMode {
     public int servoCount = 0;
@@ -47,7 +47,7 @@ public class MecanumTeleOp extends LinearOpMode {
     //servoOne.setPosition(0.5);
     //limit the servo movement to a certain range
 
-    final double kpYawAprilTag = 30;          // Ganancia Proporcional
+    final double kpYawAprilTag = 25;          // Ganancia Proporcional
     // Límite máximo de corrección de giro
     final double ANGLE_TOLERANCE = 2.0;
 
@@ -271,7 +271,7 @@ public class MecanumTeleOp extends LinearOpMode {
             int shooterSpeed = 1440;
             boolean isOpen = shooter.getVelocity() >= shooterSpeed - 100;
 
-            if (gamepad2.a) {
+            if (gamepad2.a) { //reverse intake
                 intake.setPower(-0.85);
                 servoBall.setPower(0.5);
             } else {
@@ -279,7 +279,7 @@ public class MecanumTeleOp extends LinearOpMode {
                 servoBall.setPower(0);
             }
 
-            if (gamepad2.y) {
+            if (gamepad2.y) { //intake
                 intake.setPower(0.85);
                 servoBall.setPower(-0.5);
             }
